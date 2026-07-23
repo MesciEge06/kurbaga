@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kurbağanın Eve Dönüşü - 3D Oyun</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- HUD Header Overlay -->
+  <div id="hud" class="hud-container">
+    <div class="hud-top">
+      <div class="hud-box">
+        <span class="hud-label">CAN</span>
+        <div id="lives-container" class="hud-value">❤️❤️❤️</div>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">SKOR</span>
+        <div id="score-val" class="hud-value">0</div>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">EN YÜKSEK</span>
+        <div id="highscore-val" class="hud-value">0</div>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">BÖLÜM</span>
+        <div id="level-val" class="hud-value">1</div>
+      </div>
+    </div>
+
+    <div class="hud-controls-top">
+      <button id="btn-sound" class="icon-btn" title="Ses Aç/Kapat">🔊</button>
+      <button id="btn-theme" class="icon-btn" title="Gece/Gündüz Modu">☀️</button>
+    </div>
+  </div>
+
+  <!-- 3D Game Canvas Container -->
+  <div id="game-container"></div>
+
+  <!-- Key Controls Guide Overlay (Desktop) -->
+  <div id="controls-hint" class="controls-hint">
+    <span>⌨️ W/A/S/D veya Yön Tuşları ile Zıpla</span>
+  </div>
+
+  <!-- On-screen D-Pad Mobile Controls -->
+  <div id="dpad" class="dpad-container">
+    <button id="btn-up" class="dpad-btn up">▲</button>
+    <button id="btn-left" class="dpad-btn left">◄</button>
+    <button id="btn-right" class="dpad-btn right">►</button>
+    <button id="btn-down" class="dpad-btn down">▼</button>
+  </div>
+
+  <!-- Start Modal -->
+  <div id="modal-start" class="modal active">
+    <div class="modal-card">
+      <div class="frog-avatar">🐸</div>
+      <h1>Kurbağanın Eve Dönüşü</h1>
+      <p class="story-text">
+        Minik kurbağaya yardım et! Nilüfer yapraklarına zıplayarak suyu geç, lezzetli sinekleri topla ve göletin karşı tarafındaki güvenli yuvana ulaş.
+      </p>
+      <div class="rules-card">
+        <h3>🎯 Nasıl Oynanır?</h3>
+        <ul>
+          <li>🟩 <b>Çimen & Nilüfer:</b> Güvenli alanlar</li>
+          <li>🟦 <b>Su:</b> Düşersen can kaybedersin!</li>
+          <li>🪰 <b>Sinekler:</b> Ekstra puan kazandırır</li>
+          <li>⭐ <b>Yuva:</b> Bölümü tamamlar</li>
+        </ul>
+      </div>
+
+      <!-- Info Section -->
+      <div class="info-card">
+        <h3>ℹ️ Proje Hakkında</h3>
+        <p>Bu 3D web oyununu <b>Three.js</b> kütüphanesini öğrenmek amacıyla geliştirdim!</p>
+        <div class="author-link">
+          🔗 GitHub: <a href="https://github.com/MesciEge06" target="_blank" rel="noopener noreferrer">https://github.com/MesciEge06</a>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn-primary">OYUNA BAŞLA</button>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="modal-gameover" class="modal">
+    <div class="modal-card loss">
+      <div class="emoji-header">💧</div>
+      <h1>Suya Düştün!</h1>
+      <p class="score-summary">Toplam Skor: <span id="final-loss-score">0</span></p>
+      <button id="btn-restart-loss" class="btn-primary">TEKRAR DENE 🔄</button>
+    </div>
+  </div>
+
+  <!-- Win Modal -->
+  <div id="modal-win" class="modal">
+    <div class="modal-card win">
+      <div class="emoji-header">🏡✨</div>
+      <h1>Tebrikler! Yuvanı Buldun!</h1>
+      <div class="bonus-details">
+        <p>Seviye Bonusu: +<span id="final-win-score">500</span> Puan</p>
+        <p>Kalan Can Bonusu: +<span id="final-lives-bonus">300</span> Puan</p>
+        <hr>
+        <p class="total-score-text">Toplam Skor: <span id="final-total-score">800</span></p>
+      </div>
+      <button id="btn-next-level" class="btn-primary">SONRAKİ SEVİYE 🚀</button>
+    </div>
+  </div>
+
+  <!-- Bundled Game App Engine -->
+  <script src="src/app.js"></script>
+</body>
+</html>
